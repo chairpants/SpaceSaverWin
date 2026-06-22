@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\SpaceSaver.ico</ApplicationIcon>
+    <AssemblyTitle>SpaceSaver</AssemblyTitle>
+    <Product>SpaceSaver</Product>
+    <Version>1.0.0</Version>
+    <RootNamespace>SpaceSaver</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Bundle the icon so the window can use it at runtime too -->
+    <Resource Include="Assets\SpaceSaver.ico" />
+  </ItemGroup>
+
+</Project>

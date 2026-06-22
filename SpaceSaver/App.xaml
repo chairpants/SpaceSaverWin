@@ -1,0 +1,34 @@
+<Application x:Class="SpaceSaver.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SpaceSaver.ViewModels"
+             xmlns:views="clr-namespace:SpaceSaver.Views"
+             xmlns:conv="clr-namespace:SpaceSaver.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters -->
+            <conv:InverseBoolConverter x:Key="InverseBool"/>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <conv:NotNullToVisibilityConverter x:Key="NotNullToVis"/>
+            <conv:CountToVisibilityConverter x:Key="CountToVis"/>
+            <conv:FractionToWidthConverter x:Key="FractionToWidth"/>
+            <conv:CautionToBrushConverter x:Key="CautionToBrush"/>
+            <conv:HexToBrushConverter x:Key="HexToBrush"/>
+
+            <!-- Map each feature view model to its view -->
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LargeFilesViewModel}"><views:LargeFilesView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DuplicateViewModel}"><views:DuplicateFinderView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CacheCleanerViewModel}"><views:CacheCleanerView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DownloadsViewModel}"><views:DownloadsView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TrashViewModel}"><views:TrashView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AppUninstallerViewModel}"><views:AppUninstallerView/></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LoginItemsViewModel}"><views:StartupItemsView/></DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
